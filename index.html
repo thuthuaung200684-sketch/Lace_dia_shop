@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lace Dia Shop | Premium Gaming Store</title>
+<style>
+:root{--bg:#090a0d;--panel:#121419;--line:#2b2e36;--silver:#d9dce3;--muted:#9298a5;--white:#f7f8fa}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#252832 0,transparent 32%),var(--bg);color:var(--white);font:15px/1.5 Inter,Arial,sans-serif}
+.wrap{max-width:1080px;margin:auto;padding:24px}.nav{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:12px 0 20px}
+.logo{font-weight:800;letter-spacing:3px}.logo span{color:#aeb5c2}.pill{border:1px solid #555c69;border-radius:99px;padding:7px 12px;color:var(--silver);font-size:12px}
+.hero{padding:64px 0 38px}.eyebrow{letter-spacing:4px;color:#aeb5c2;font-size:11px}.hero h1{font-size:clamp(38px,7vw,70px);line-height:1.02;letter-spacing:-2px;margin:15px 0}.hero p{color:var(--muted);max-width:560px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:28px 0}
+.card,.order{background:linear-gradient(145deg,#171a21,#0f1116);border:1px solid var(--line);border-radius:18px;padding:20px}.tag{font-size:11px;color:#aeb5c2;letter-spacing:2px}.card h3{margin:10px 0 4px}.card p{color:var(--muted);font-size:13px;min-height:40px}.price{font-size:22px;font-weight:700;margin:15px 0;color:var(--silver)}
+button{background:linear-gradient(110deg,#f0f1f4,#aeb5c2);color:#090a0d;border:0;border-radius:10px;padding:12px 16px;font-weight:800;cursor:pointer;width:100%}
+label{display:block;color:#c4c9d2;font-size:13px;margin:12px 0 6px}input,select,textarea{width:100%;background:#090b10;color:white;border:1px solid #343945;border-radius:9px;padding:12px;font:inherit}
+.order{max-width:650px;margin:36px auto}.note{color:var(--muted);font-size:12px}.footer{border-top:1px solid var(--line);margin-top:50px;padding:24px 0;color:var(--muted);font-size:12px}
+a{color:var(--silver)}.hidden{display:none}
+</style></head>
+<body><div class="wrap">
+<header class="nav"><div class="logo">LACE <span>DIA</span> SHOP</div><div class="pill">PREMIUM GAMING STORE · MM</div></header>
+<section class="hero"><div class="eyebrow">YOUR GAME. YOUR STYLE.</div><h1>LEVEL UP<br><span style="color:#b8bec9">IN SILVER.</span></h1><p>Mobile Legends top-ups, Starlight memberships and Weekly Pass. Select a product to start your order.</p></section>
+<h2>Shop Products</h2><div class="grid" id="products">
+<div class="card"><div class="tag">MEMBERSHIP</div><h3>Starlight Normal</h3><p>Standard Starlight membership.</p><div class="price">Price on request</div><button onclick="choose('Starlight Normal')">Order now</button></div>
+<div class="card"><div class="tag">MEMBERSHIP · PLUS</div><h3>Starlight Premium</h3><p>Premium Starlight membership.</p><div class="price">Price on request</div><button onclick="choose('Starlight Premium')">Order now</button></div>
+<div class="card"><div class="tag">GAME CURRENCY</div><h3>MLBB Diamonds</h3><p>Choose a diamond package during checkout.</p><div class="price">Price on request</div><button onclick="choose('MLBB Diamonds')">Order now</button></div>
+<div class="card"><div class="tag">PASS</div><h3>Weekly Pass</h3><p>Weekly Diamond Pass for Mobile Legends.</p><div class="price">Price on request</div><button onclick="choose('Weekly Pass')">Order now</button></div>
+</div>
+<section class="order" id="checkout"><div class="eyebrow">SECURE ORDER REQUEST</div><h2>Place your order</h2>
+<form id="orderForm">
+<label>Product</label><select id="product"><option>Starlight Normal</option><option>Starlight Premium</option><option>MLBB Diamonds</option><option>Weekly Pass</option></select>
+<label>Diamond package (if applicable)</label><input id="package" placeholder="e.g. 86 / 172 / 257 (optional)">
+<label>Game ID</label><input id="gameid" required placeholder="Enter your MLBB Game ID">
+<label>Zone ID</label><input id="zoneid" required placeholder="Enter your Zone ID">
+<label>Telegram username or contact</label><input id="contact" required placeholder="@username">
+<label>Order note (optional)</label><textarea id="note" rows="3" placeholder="Any additional details"></textarea>
+<button type="submit">Create order request</button>
+</form><p class="note" id="result">This demo does not collect payment or deliver items. Live orders require verified supplier API and payment integration.</p>
+</section>
+<div class="footer">LACE DIA SHOP · AESTHETIC PREMIUM<br>Support: add your official Telegram support link here. Never share your game or Telegram password.</div>
+</div>
+<script>
+function choose(p){document.getElementById('product').value=p;document.getElementById('checkout').scrollIntoView({behavior:'smooth'})}
+document.getElementById('orderForm').addEventListener('submit',e=>{e.preventDefault();const o={product:product.value,package:document.getElementById('package').value,gameId:gameid.value,zoneId:zoneid.value,contact:contact.value,note:document.getElementById('note').value};const ref='LD-'+Date.now().toString().slice(-8);document.getElementById('result').textContent='Demo order '+ref+' prepared. No payment was taken and no item was delivered. Connect a secure backend before accepting real orders.';console.log('DEMO ORDER',ref,o)})
+</script></body></html>
